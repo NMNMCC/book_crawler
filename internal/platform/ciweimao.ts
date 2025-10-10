@@ -34,7 +34,9 @@ export class Ciweimao implements Platform {
 
 		const title = await safe(() =>
 			page.locator(`.book-info h1`).first()
-				.textContent().then((v) => v?.trim() || "")
+				.evaluate((el: HTMLHeadingElement) =>
+					el.childNodes[0].textContent!.trim()
+				)
 		)
 		if ("error" in title) {
 			logger.error({error: title.error}, "Failed to fetch book title")
@@ -244,16 +246,14 @@ export class Ciweimao implements Platform {
 				"Processing list page",
 			)
 
-			const books = await page.locator(`.name`).all()
+			const links = await page.locator(`a[href]`).all()
 			logger.debug(
-				{count: books.length, page: index},
+				{count: links.length, page: index},
 				"Found book entries on list page",
 			)
 
-			for (const book of books) {
-				const href = await safe(() =>
-					book.locator(`a`).first().getAttribute("href")
-				)
+			for (const link of links) {
+				const href = await safe(() => link.getAttribute("href"))
 				if ("error" in href) {
 					logger.error(
 						{error: href.error},
@@ -267,11 +267,10 @@ export class Ciweimao implements Platform {
 					)
 					continue
 				}
+				if (!href.value.startsWith("https://www.ciweimao.com/book/")) {
+					continue
+				}
 
-				logger.debug(
-					{href: href.value},
-					"Processing book detail from href",
-				)
 				const result = await this.url(href.value)
 				if ("error" in result) {
 					logger.error(
@@ -289,7 +288,7 @@ export class Ciweimao implements Platform {
 			}
 			logger.info({
 				page: index,
-				booksOnPage: books.length,
+				booksOnPage: links.length,
 				totalProcessed: count,
 			}, "Finished processing list page")
 

@@ -1,5 +1,5 @@
 // deno-lint-ignore-file no-explicit-any
-export type Result<T> = {
+export type Result<T = undefined> = {
 	value: T
 } | {
 	error: Error

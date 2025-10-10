@@ -1,8 +1,8 @@
-import {init} from "../util/init.ts"
+import {init} from "./test_init.ts"
 import {Ciweimao} from "./ciweimao.ts"
 
 Deno.test("url", async () => {
-	const {browser, context} = await init()
+	const {browser, context, writer} = await init()
 
 	const platform = new Ciweimao(context)
 
@@ -11,14 +11,14 @@ Deno.test("url", async () => {
 		throw book.error
 	}
 
-	console.log(book.value)
+	writer.write(book.value)
 
 	await context.close()
 	await browser.close()
 })
 
 Deno.test("keyword", async () => {
-	const {browser, context} = await init()
+	const {browser, context, writer} = await init()
 
 	const platform = new Ciweimao(context)
 
@@ -31,7 +31,8 @@ Deno.test("keyword", async () => {
 			console.error("Error fetching book:", book.error)
 			continue
 		}
-		console.log(book.value)
+
+		writer.write(book.value)
 	}
 
 	await context.close()

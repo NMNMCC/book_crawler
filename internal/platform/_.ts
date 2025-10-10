@@ -1,8 +1,8 @@
 import {Result} from "../util/result.ts"
 
-export interface Platform {
-	url(url: string): Promise<Result<Book>>
-	keyword(keyword: string): AsyncGenerator<Result<Book>>
+export abstract class Platform {
+	public abstract url(url: string): Promise<Result<Book>>
+	public abstract keyword(keyword: string): AsyncGenerator<Result<Book>>
 }
 
 export type Book = {
