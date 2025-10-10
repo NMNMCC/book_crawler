@@ -17,11 +17,47 @@ The project uses [Pino](https://github.com/pinojs/pino) for structured logging.
 The following log levels are used throughout the application:
 
 - **error**: Critical errors that prevent operations from completing
+  - Includes operation duration and the step where the error occurred
+  - Automatically tracked by performance timers
 - **warn**: Warning messages for non-implemented features or potential issues
-- **info**: High-level information about operations (e.g., "Fetching book
-  information", "Book information fetched successfully")
-- **debug**: Detailed information for debugging (e.g., individual step
-  completions, data values)
+- **info**: High-level information about operations
+  - Operation start: "Fetching book information", "Starting keyword search"
+  - Operation completion: Includes duration in milliseconds and key metadata
+  - Browser initialization events
+- **debug**: Detailed information for debugging
+  - Individual step completions (page creation, navigation, data fetching)
+  - Data values (titles, authors, counts)
+  - Intermediate processing steps
+
+### Performance Tracking
+
+All major operations are automatically timed and logged:
+
+```typescript
+// Example log output for successful operation
+{
+  "level": "info",
+  "module": "ciweimao",
+  "operation": "fetch_book",
+  "duration": 2847,  // milliseconds
+  "title": "Book Title",
+  "author": "Author Name",
+  "status": "Finished",
+  "partsCount": 5,
+  "msg": "Operation completed"
+}
+
+// Example log output for failed operation
+{
+  "level": "error",
+  "module": "ciweimao",
+  "operation": "fetch_book",
+  "duration": 523,  // milliseconds
+  "step": "fetch_title",
+  "error": {...},
+  "msg": "Operation failed"
+}
+```
 
 ### Configuration
 

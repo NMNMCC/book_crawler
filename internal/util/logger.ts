@@ -22,3 +22,24 @@ export const logger = pino({
 export const createLogger = (name: string) => {
 	return logger.child({module: name})
 }
+
+// Helper to create a timer for performance tracking
+export const createTimer = (logger: pino.Logger, operation: string) => {
+	const start = performance.now()
+	return {
+		end: (metadata?: Record<string, unknown>) => {
+			const duration = Math.round(performance.now() - start)
+			logger.info(
+				{...metadata, duration, operation},
+				"Operation completed",
+			)
+		},
+		fail: (error: Error, metadata?: Record<string, unknown>) => {
+			const duration = Math.round(performance.now() - start)
+			logger.error(
+				{...metadata, duration, operation, error},
+				"Operation failed",
+			)
+		},
+	}
+}

@@ -17,12 +17,12 @@ export class Ciweimao implements Platform {
 	async url(url: string) {
 		logger.info({url}, "Fetching book information")
 
-		const pageResult = await safe(() => this.ctx.newPage())
-		if ("error" in pageResult) {
-			logger.error({error: pageResult.error}, "Failed to create page")
-			return pageResult
+		const _page = await safe(() => this.ctx.newPage())
+		if ("error" in _page) {
+			logger.error({error: _page.error}, "Failed to create page")
+			return _page
 		}
-		const page = pageResult.value
+		const page = _page.value
 		logger.debug("Page created successfully")
 
 		const goto = await safe(() => page.goto(url))
@@ -195,13 +195,64 @@ export class Ciweimao implements Platform {
 			parts: parts.value,
 		}
 
+		page.close()
 		return {value: book}
 	}
 
-	async *keyword(_keyword: string) {
-		// TODO: Implement keyword search
-		yield* (async function* () {
-			throw new Error("Keyword search not implemented")
-		})()
+	async *keyword(url: string) {
+		logger.info({url}, "Fetching books by list page")
+
+		const _page = await safe(() => this.ctx.newPage())
+		if ("error" in _page) {
+			logger.error({error: _page.error}, "Failed to create page for list")
+			return _page
+		}
+		const page = _page.value
+		logger.debug("List page created successfully")
+
+		const goto = await safe(() => page.goto(url))
+		if ("error" in goto) {
+			logger.error(
+				{error: goto.error, url},
+				"Failed to navigate to list page",
+			)
+			return goto
+		}
+		logger.debug({url}, "List page navigation successful")
+
+		logger.debug("Locating book entries on list page")
+		const books = await page.locator(`.name`).all()
+		logger.debug({count: books.length}, "Found book entries on list page")
+
+		for (const book of books) {
+			const href = await safe(() =>
+				book.locator(`a`).first().getAttribute("href")
+			)
+			if ("error" in href) {
+				logger.error({error: href.error}, "Failed to extract book href")
+				continue
+			}
+			if (href.value === null) {
+				logger.warn(
+					"Encountered book entry with missing href, skipping",
+				)
+				continue
+			}
+
+			logger.debug({href: href.value}, "Processing book detail from href")
+			const result = await this.url(href.value)
+			if ("error" in result) {
+				logger.error(
+					{error: result.error, href: href.value},
+					"Failed to fetch book detail",
+				)
+			} else {
+				logger.info({
+					title: result.value.title,
+					author: result.value.author,
+				}, "Fetched book detail successfully")
+			}
+			yield result
+		}
 	}
 }

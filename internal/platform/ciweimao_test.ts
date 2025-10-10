@@ -1,12 +1,8 @@
+import {init} from "../util/init.ts"
 import {Ciweimao} from "./ciweimao.ts"
-import playwright from "playwright"
 
-Deno.test("ciweimao", async () => {
-	const browser = await playwright.chromium.launch({
-		channel: "chrome",
-		headless: false,
-	})
-	const context = await browser.newContext()
+Deno.test("url", async () => {
+	const {browser, context} = await init()
 
 	const platform = new Ciweimao(context)
 
@@ -16,6 +12,27 @@ Deno.test("ciweimao", async () => {
 	}
 
 	console.log(book.value)
+
+	await context.close()
+	await browser.close()
+})
+
+Deno.test("keyword", async () => {
+	const {browser, context} = await init()
+
+	const platform = new Ciweimao(context)
+
+	for await (
+		const book of platform.keyword(
+			"https://www.ciweimao.com/book_list/zhandou/",
+		)
+	) {
+		if ("error" in book) {
+			console.error("Error fetching book:", book.error)
+			continue
+		}
+		console.log(book.value)
+	}
 
 	await context.close()
 	await browser.close()
