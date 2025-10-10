@@ -11,7 +11,7 @@ export type Book = {
 	description: string
 	status: BookStatus
 	author: string
-	chapter: Chapter[]
+	parts: Part[]
 }
 
 export type BookStatus =
@@ -20,8 +20,16 @@ export type BookStatus =
 	| "Paused"
 	| "Cancelled"
 
+export type Part = {
+	title: string
+	chapters: Chapter[]
+}
+
 export type Chapter = {
 	title: string
-	depth: number
-	index: number
+	sections: Section[]
+}
+
+export type Section = {
+	title: string
 }
