@@ -24,7 +24,7 @@ Deno.test("keyword", async () => {
 
 	for await (
 		const book of platform.keyword(
-			"https://www.ciweimao.com/book_list/zhandou/",
+			"https://www.ciweimao.com/book_list/zhandou",
 		)
 	) {
 		if ("error" in book) {

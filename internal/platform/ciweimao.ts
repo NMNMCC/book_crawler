@@ -199,8 +199,8 @@ export class Ciweimao implements Platform {
 		return {value: book}
 	}
 
-	async *keyword(url: string) {
-		logger.info({url}, "Fetching books by list page")
+	async *keyword(url: string, offset = 0, limit = Infinity) {
+		logger.info({url, offset, limit}, "Fetching books by list page")
 
 		const _page = await safe(() => this.ctx.newPage())
 		if ("error" in _page) {
@@ -220,39 +220,101 @@ export class Ciweimao implements Platform {
 		}
 		logger.debug({url}, "List page navigation successful")
 
-		logger.debug("Locating book entries on list page")
-		const books = await page.locator(`.name`).all()
-		logger.debug({count: books.length}, "Found book entries on list page")
-
-		for (const book of books) {
-			const href = await safe(() =>
-				book.locator(`a`).first().getAttribute("href")
+		const _limit = await safe(() =>
+			page.locator(`.pageSkip i`).last().textContent().then(Number)
+		)
+		if ("error" in _limit) {
+			logger.error(
+				{error: _limit.error},
+				"Failed to fetch total page count",
 			)
-			if ("error" in href) {
-				logger.error({error: href.error}, "Failed to extract book href")
-				continue
-			}
-			if (href.value === null) {
-				logger.warn(
-					"Encountered book entry with missing href, skipping",
-				)
-				continue
-			}
-
-			logger.debug({href: href.value}, "Processing book detail from href")
-			const result = await this.url(href.value)
-			if ("error" in result) {
-				logger.error(
-					{error: result.error, href: href.value},
-					"Failed to fetch book detail",
-				)
-			} else {
-				logger.info({
-					title: result.value.title,
-					author: result.value.author,
-				}, "Fetched book detail successfully")
-			}
-			yield result
+			return _limit
 		}
+
+		limit = Math.min(limit, _limit.value)
+		logger.debug(
+			{totalPages: _limit.value, effectiveLimit: limit, offset},
+			"Calculated page range",
+		)
+
+		let count = 0
+		for (let index = offset; index < limit; index++) {
+			logger.debug(
+				{index, progress: `${index + 1}/${limit}`},
+				"Processing list page",
+			)
+
+			const books = await page.locator(`.name`).all()
+			logger.debug(
+				{count: books.length, page: index},
+				"Found book entries on list page",
+			)
+
+			for (const book of books) {
+				const href = await safe(() =>
+					book.locator(`a`).first().getAttribute("href")
+				)
+				if ("error" in href) {
+					logger.error(
+						{error: href.error},
+						"Failed to extract book href",
+					)
+					continue
+				}
+				if (href.value === null) {
+					logger.warn(
+						"Encountered book entry with missing href, skipping",
+					)
+					continue
+				}
+
+				logger.debug(
+					{href: href.value},
+					"Processing book detail from href",
+				)
+				const result = await this.url(href.value)
+				if ("error" in result) {
+					logger.error(
+						{error: result.error, href: href.value},
+						"Failed to fetch book detail",
+					)
+				} else {
+					logger.info({
+						title: result.value.title,
+						author: result.value.author,
+					}, "Fetched book detail successfully")
+				}
+				yield result
+				count++
+			}
+			logger.info({
+				page: index,
+				booksOnPage: books.length,
+				totalProcessed: count,
+			}, "Finished processing list page")
+
+			if (index + 2 <= limit) {
+				logger.debug({nextPage: index + 2}, "Navigating to next page")
+				const nextPage = await safe(() =>
+					page.locator(`.pagination a`)
+						.getByText(`${index + 2}`).first().click()
+				)
+				if ("error" in nextPage) {
+					logger.error(
+						{error: nextPage.error, targetPage: index + 2},
+						"Failed to navigate to next page",
+					)
+					break
+				}
+				await page.waitForLoadState("networkidle")
+				logger.debug({page: index + 2}, "Next page loaded successfully")
+			}
+		}
+
+		await page.close()
+		logger.info(
+			{totalBooks: count, pagesProcessed: limit - offset},
+			"Completed list page processing",
+		)
 	}
 }

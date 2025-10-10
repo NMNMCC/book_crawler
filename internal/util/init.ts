@@ -10,6 +10,7 @@ export const init = async () => {
 		const browser = await playwright.chromium.launch({
 			channel: "chrome",
 			headless: false,
+			slowMo: 100,
 		})
 		logger.debug(
 			{headless: false, channel: "chrome"},
