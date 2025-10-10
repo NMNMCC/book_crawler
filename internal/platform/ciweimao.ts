@@ -127,7 +127,7 @@ export class Ciweimao implements Platform {
 				.last()
 
 			await expand.click()
-			await expand.waitFor({state: "hidden", timeout: 1000})
+			await expand.waitFor({state: "hidden"})
 			logger.debug("Expanded full chapter list")
 
 			const result = []
@@ -149,10 +149,10 @@ export class Ciweimao implements Platform {
 				}
 
 				const chapters = await p.locator(`ul`).first()
-					.locator(`li`).all()
+					.locator(`li`).allTextContents()
 
 				for (const c of chapters) {
-					const title = await c.textContent()
+					const title = c.trim()
 					if (title === null || title === "") {
 						continue
 					}
