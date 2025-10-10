@@ -5,7 +5,6 @@
     "jsr:@std/encoding@^1.0.10": "1.0.10",
     "jsr:@std/internal@^1.0.10": "1.0.10",
     "npm:@types/node@^24.2.0": "24.5.2",
-    "npm:effect@^3.18.2": "3.18.2",
     "npm:rebrowser-playwright@^1.52.0": "1.52.0",
     "npm:ts-pattern@^5.8.0": "5.8.0"
   },
@@ -24,10 +23,6 @@
     }
   },
   "npm": {
-    "@standard-schema/spec@1.0.0": {
-      "integrity": "sha512-m2bOd0f2RT9k8QJx1JN85cZYyH1RqFBdlwtkSlf4tBDYLCiiZnv1fIIwacK6cqwXavOydf0NPToMQgpKq+dVlA==",
-      "tarball": "https://registry.npmmirror.com/@standard-schema/spec/-/spec-1.0.0.tgz"
-    },
     "@types/node@24.5.2": {
       "integrity": "sha512-FYxk1I7wPv3K2XBaoyH2cTnocQEu8AOZ60hPbsyukMPLv5/5qr7V1i8PLHdl6Zf87I+xZXFvPCXYjiTFq+YSDQ==",
       "dependencies": [
@@ -35,30 +30,11 @@
       ],
       "tarball": "https://registry.npmmirror.com/@types/node/-/node-24.5.2.tgz"
     },
-    "effect@3.18.2": {
-      "integrity": "sha512-WWtrvydMwI4skxwgzISJLGTp3GUSiz9BZ6TzOj7GDsGPNV9sxUq1X31u+OF3JUWXG8ZT3ZuLyM8xSguP/hBFBg==",
-      "dependencies": [
-        "@standard-schema/spec",
-        "fast-check"
-      ],
-      "tarball": "https://registry.npmmirror.com/effect/-/effect-3.18.2.tgz"
-    },
-    "fast-check@3.23.2": {
-      "integrity": "sha512-h5+1OzzfCC3Ef7VbtKdcv7zsstUQwUDlYpUTvjeUsJAssPgLn7QzbboPtL5ro04Mq0rPOsMzl7q5hIbRs2wD1A==",
-      "dependencies": [
-        "pure-rand"
-      ],
-      "tarball": "https://registry.npmmirror.com/fast-check/-/fast-check-3.23.2.tgz"
-    },
     "fsevents@2.3.2": {
       "integrity": "sha512-xiqMQR4xAeHTuB9uWm+fFRcIOgKBMiOBP+eXiyT7jsgVCq1bkVygt00oASowB7EdtpOHaaPgKt812P9ab+DDKA==",
       "os": ["darwin"],
       "scripts": true,
       "tarball": "https://registry.npmmirror.com/fsevents/-/fsevents-2.3.2.tgz"
-    },
-    "pure-rand@6.1.0": {
-      "integrity": "sha512-bVWawvoZoBYpp6yIoQtQXHZjmz35RSVHnUOTefl8Vcjr8snTPY1wnpSPMWekcFwbxI6gtmT7rSYPFvz71ldiOA==",
-      "tarball": "https://registry.npmmirror.com/pure-rand/-/pure-rand-6.1.0.tgz"
     },
     "rebrowser-playwright-core@1.52.0": {
       "integrity": "sha512-gjrvLNh0RX6B/tg6pWaPNGf+9+z1Jl2EyAh5MXD5xMa2lputGRZ9V2MJ/uofcC5Np3vSOJ3SdVSRqwteC0FjfQ==",
@@ -90,7 +66,6 @@
       "jsr:@std/assert@1",
       "jsr:@std/encoding@^1.0.10",
       "npm:@types/node@^24.2.0",
-      "npm:effect@^3.18.2",
       "npm:rebrowser-playwright@^1.52.0",
       "npm:ts-pattern@^5.8.0"
     ]

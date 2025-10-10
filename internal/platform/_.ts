@@ -1,8 +1,8 @@
-import {Effect} from "effect"
+import {Result} from "../util/result.ts"
 
 export interface Platform {
-	url(url: string): Effect.Effect<Book, Error>
-	keyword(keyword: string): AsyncGenerator<Effect.Effect<Book[], Error>>
+	url(url: string): Promise<Result<Book>>
+	keyword(keyword: string): AsyncGenerator<Result<Book>>
 }
 
 export type Book = {
@@ -14,7 +14,11 @@ export type Book = {
 	chapter: Chapter[]
 }
 
-export type BookStatus = "Serializing" | "Finished" | "Paused" | "Cancelled"
+export type BookStatus =
+	| "Serializing"
+	| "Finished"
+	| "Paused"
+	| "Cancelled"
 
 export type Chapter = {
 	title: string
