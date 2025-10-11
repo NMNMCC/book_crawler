@@ -1,8 +1,8 @@
-export function add(a: number, b: number): number {
-	return a + b
-}
+import playwright from "playwright"
 
-// Learn more at https://docs.deno.com/runtime/manual/examples/module_metadata#concepts
-if (import.meta.main) {
-	console.log("Add 2 + 3 =", add(2, 3))
-}
+const browser = await playwright.chromium.launch({
+	channel: "chrome",
+	headless: false,
+})
+
+const page = await browser.newPage()

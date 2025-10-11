@@ -7,7 +7,10 @@ export abstract class Platform {
 
 export type Book = {
 	title: string
-	cover: string // base64url encoded
+	/**
+	 * base64 url encoded
+	 */
+	cover: string
 	description: string
 	status: BookStatus
 	author: string

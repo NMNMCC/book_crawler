@@ -4,7 +4,7 @@ import {FileSystemWriter} from "../writer/filesystem.ts"
 
 const logger = createLogger("init")
 
-export const init = async () => {
+export const test_init = async () => {
 	logger.info("Initializing browser")
 
 	try {

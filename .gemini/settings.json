@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "nodeServer": {
+      "command": "pnpx",
+      "args": ["chrome-devtools-mcp@latest", "--isolated"],
+      "trust": true
+    }
+  }
+}

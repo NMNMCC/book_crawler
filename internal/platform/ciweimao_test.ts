@@ -1,8 +1,8 @@
-import {init} from "./test_init.ts"
+import {test_init} from "./test_init.ts"
 import {Ciweimao} from "./ciweimao.ts"
 
 Deno.test("url", async () => {
-	const {browser, context, writer} = await init()
+	const {browser, context, writer} = await test_init()
 
 	const platform = new Ciweimao(context)
 
@@ -18,7 +18,7 @@ Deno.test("url", async () => {
 })
 
 Deno.test("keyword", async () => {
-	const {browser, context, writer} = await init()
+	const {browser, context, writer} = await test_init()
 
 	const platform = new Ciweimao(context)
 
